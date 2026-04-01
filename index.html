@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Portfolio de Vicens Kenmatio Tedongmo - Étudiant en Génie Logiciel passionné par le développement web, UX/UI design et l'automatisation.">
+    <meta name="keywords" content="développeur web, génie logiciel, portfolio, React, Django, UX/UI">
+    <meta name="author" content="Vicens Kenmatio Tedongmo">
+    <meta name="robots" content="index, follow">
+
+    <title>Vicens Kenmatio | Portfolio</title>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vicens-portfolio.vercel.app/">
+    <meta property="og:title" content="Vicens Kenmatio | Portfolio">
+    <meta property="og:description" content="Portfolio de Vicens Kenmatio Tedongmo - Étudiant en Génie Logiciel">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://vicens-portfolio.vercel.app/">
+    <meta property="twitter:title" content="Vicens Kenmatio | Portfolio">
+    <meta property="twitter:description" content="Portfolio de Vicens Kenmatio Tedongmo - Étudiant en Génie Logiciel">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=630&fit=crop">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== VARIABLES CSS ==================== */
+        
+         :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec489a;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --white: #ffffff;
+            --black: #020617;
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --font-base: clamp(16px, 4vw, 18px);
+            --font-heading: clamp(24px, 5vw, 48px);
+            --font-subheading: clamp(18px, 3vw, 24px);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-full: 9999px;
+        }
+        
+        body.dark-mode {
+            --dark: #f8fafc;
+            --dark-light: #e2e8f0;
+            --light: #0f172a;
+            --light-gray: #1e293b;
+            --white: #020617;
+            --black: #f8fafc;
+            --gray: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: var(--font-base);
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            transition: background 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+        
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+        }
+        
+        h1 {
+            font-size: var(--font-heading);
+        }
+        
+        h2 {
+            font-size: var(--font-subheading);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--space-md);
+            }
+        }
+        /* Header */
+        
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--light);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+        
+        .logo-text {
+            background: var(--primary);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+        }
+        
+        .logo-full {
+            color: var(--dark);
+        }
+        
+        .logo-dot {
+            color: var(--primary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+            list-style: none;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            padding: var(--space-xs);
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--dark);
+            padding: var(--space-xs);
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover {
+            color: var(--primary);
+            transform: rotate(15deg);
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--light);
+                flex-direction: column;
+                justify-content: center;
+                gap: var(--space-2xl);
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+            .nav-menu.active {
+                left: 0;
+            }
+            .nav-link {
+                font-size: 1.25rem;
+            }
+        }
+        /* Hero Section */
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: calc(70px + var(--space-3xl)) var(--space-lg) var(--space-3xl);
+            background: linear-gradient(135deg, var(--light) 0%, var(--white) 100%);
+        }
+        
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+        
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: var(--space-2xl);
+            }
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-social {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: calc(70px + var(--space-xl)) var(--space-md) var(--space-xl);
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                justify-content: center;
+            }
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: var(--light-gray);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-lg);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .badge-pulse {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .hero-greeting {
+            display: block;
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .hero-name {
+            display: block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .hero-description {
+            color: var(--gray);
+            margin-bottom: var(--space-xl);
+            max-width: 500px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-xl);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+            min-height: 48px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+            width: 100%;
+            justify-content: center;
+            margin-top: var(--space-md);
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        .hero-social {
+            display: flex;
+            gap: var(--space-md);
+        }
+        
+        .hero-social a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .hero-social a:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+        
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-xl);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-image-bg {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-xl);
+            z-index: 1;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-xl);
+            padding: var(--space-md);
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        
+        @media (max-width: 1024px) {
+            .hero-stats {
+                max-width: 300px;
+                margin: var(--space-xl) auto 0;
+            }
+        }
+        /* Section Header */
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin: var(--space-sm) auto 0;
+            border-radius: var(--radius-full);
+        }
+        
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* About Section */
+        
+        .about {
+            padding: var(--space-3xl) 0;
+            background: var(--white);
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+        }
+        
+        @media (max-width: 1024px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+            }
+        }
+        
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: var(--space-md);
+        }
+        
+        .about-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin: var(--space-xl) 0;
+        }
+        
+        @media (max-width: 640px) {
+            .about-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .info-item {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+        }
+        
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .info-item strong {
+            display: block;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .info-item p {
+            margin: 0;
+            font-size: 0.875rem;
+        }
+        
+        .about-buttons {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 640px) {
+            .about-buttons {
+                flex-direction: column;
+            }
+        }
+        /* Timeline */
+        
+        .timeline {
+            position: relative;
+            padding-left: var(--space-xl);
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--light-gray);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -34px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 2px solid var(--light);
+        }
+        
+        .timeline-date {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .timeline-content h4 {
+            font-size: 1rem;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .timeline-content p {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        /* Projects Section */
+        
+        .projects {
+            padding: var(--space-3xl) 0;
+            background: var(--light);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+        }
+        
+        .project-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .project-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(99, 102, 241, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .project-link {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .project-link:hover {
+            transform: scale(1.1);
+        }
+        
+        .project-content {
+            padding: var(--space-lg);
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-md);
+        }
+        
+        .project-tags span {
+            background: var(--light-gray);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .project-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .project-content p {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: var(--space-md);
+        }
+        
+        .project-links {
+            display: flex;
+            gap: var(--space-md);
+        }
+        
+        .project-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .project-github {
+            color: var(--dark);
+        }
+        
+        .project-github:hover {
+            color: var(--primary);
+        }
+        
+        .project-demo {
+            color: var(--primary);
+        }
+        
+        .project-demo:hover {
+            color: var(--primary-dark);
+        }
+        /* Skills Section */
+        
+        .skills {
+            padding: var(--space-3xl) 0;
+            background: var(--white);
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+        }
+        
+        @media (max-width: 768px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+            }
+        }
+        
+        .skills-hard h3,
+        .skills-soft h3 {
+            margin-bottom: var(--space-xl);
+        }
+        
+        .skills-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+        
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .skill-info {
+            flex: 1;
+        }
+        
+        .skill-name {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-xs);
+            font-size: 0.875rem;
+        }
+        
+        .skill-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--light-gray);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-full);
+            transition: width 1s ease;
+        }
+        
+        .soft-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+        }
+        
+        @media (max-width: 640px) {
+            .soft-skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .soft-skill {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+        }
+        
+        .soft-skill:hover {
+            transform: translateX(5px);
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .soft-skill i {
+            width: 30px;
+            font-size: 1.2rem;
+        }
+        
+        .soft-skill span {
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+        /* Contact Section */
+        
+        .contact {
+            padding: var(--space-3xl) 0;
+            background: var(--light);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+        }
+        
+        @media (max-width: 1024px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+            }
+        }
+        
+        .contact-info>p {
+            color: var(--gray);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+        }
+        
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .contact-item strong {
+            display: block;
+            font-size: 0.875rem;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .contact-item a {
+            font-size: 0.875rem;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .contact-item a:hover {
+            color: var(--primary);
+        }
+        
+        .contact-map iframe {
+            width: 100%;
+            border-radius: var(--radius-lg);
+        }
+        
+        .contact-form {
+            background: var(--white);
+            padding: var(--space-xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+        }
+        
+        @media (max-width: 640px) {
+            .contact-form {
+                padding: var(--space-lg);
+            }
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.875rem;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--dark);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-status {
+            margin-top: var(--space-md);
+            text-align: center;
+            font-size: 0.875rem;
+        }
+        
+        .form-status.success {
+            color: #10b981;
+        }
+        
+        .form-status.error {
+            color: #ef4444;
+        }
+        /* Footer */
+        
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: var(--space-3xl) 0 var(--space-lg);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-xl);
+                text-align: center;
+            }
+        }
+        
+        .footer-brand p {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: var(--space-md);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: var(--space-sm);
+        }
+        
+        @media (max-width: 768px) {
+            .footer-social {
+                justify-content: center;
+            }
+        }
+        
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4,
+        .footer-contact h4 {
+            margin-bottom: var(--space-md);
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+        
+        .footer-links a {
+            font-size: 0.875rem;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: var(--space-xs);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-bottom: var(--space-sm);
+        }
+        
+        @media (max-width: 768px) {
+            .footer-contact p {
+                justify-content: center;
+            }
+        }
+        
+        .footer-contact i {
+            width: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        
+        .footer-bottom i {
+            color: #e74c3c;
+        }
+        /* Modal WhatsApp */
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            width: 90%;
+            max-width: 450px;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            background: #25D366;
+            color: var(--white);
+        }
+        
+        .modal-header-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .modal-header-info i {
+            font-size: 1.5rem;
+        }
+        
+        .modal-header-info h3 {
+            font-size: 1rem;
+            margin: 0;
+        }
+        
+        .modal-header-info p {
+            font-size: 0.75rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--white);
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-md);
+        }
+        
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+        
+        .message {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+        
+        .message.user {
+            align-items: flex-end;
+        }
+        
+        .message.bot {
+            align-items: flex-start;
+        }
+        
+        .message-content {
+            max-width: 80%;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-lg);
+            display: inline-flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+        }
+        
+        .message.bot .message-content {
+            background: var(--light-gray);
+            border-bottom-left-radius: 4px;
+        }
+        
+        .message.user .message-content {
+            background: #25D366;
+            color: var(--white);
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin: 0 var(--space-sm);
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: var(--space-sm) var(--space-md);
+            background: var(--light-gray);
+            border-radius: var(--radius-lg);
+            width: fit-content;
+            margin-bottom: var(--space-md);
+        }
+        
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--gray);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+            30% {
+                transform: translateY(-8px);
+                opacity: 1;
+            }
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 0.875rem;
+        }
+        
+        .chat-input input:focus {
+            outline: none;
+            border-color: #25D366;
+        }
+        
+        .chat-input button {
+            width: 44px;
+            height: 44px;
+            background: #25D366;
+            border: none;
+            border-radius: var(--radius-full);
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .chat-input button:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+        
+        .modal-footer {
+            display: flex;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .btn-whatsapp-footer {
+            flex: 1;
+            background: #25D366;
+            color: var(--white);
+            border: none;
+            padding: var(--space-sm);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .btn-whatsapp-footer:hover {
+            background: #128C7E;
+        }
+        
+        .btn-reset {
+            background: var(--light-gray);
+            border: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-reset:hover {
+            background: var(--gray);
+            color: var(--white);
+        }
+        /* Back to Top */
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: var(--white);
+            padding: var(--space-sm);
+            text-decoration: none;
+            z-index: 1001;
+            transition: top 0.3s;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        @media print {
+            .header,
+            .footer,
+            .back-to-top,
+            .contact-form,
+            .hero-social,
+            .hero-buttons {
+                display: none;
+            }
+            .hero,
+            .about,
+            .projects,
+            .skills,
+            .contact {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Aller au contenu principal</a>
+
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-text">VK</span>
+                <span class="logo-full">Vicens<span class="logo-dot">.</span>Kenmatio</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Accueil</a></li>
+                <li><a href="#about" class="nav-link">À propos</a></li>
+                <li><a href="#projects" class="nav-link">Projets</a></li>
+                <li><a href="#skills" class="nav-link">Compétences</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><button class="theme-toggle" id="themeToggle" aria-label="Mode sombre"><i class="fas fa-moon"></i></button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge"><span class="badge-pulse"></span><span>Disponible pour des opportunités</span></div>
+                    <h1 class="hero-title"><span class="hero-greeting">Bonjour, je suis</span><span class="hero-name">Vicens Kenmatio Tedongmo</span></h1>
+                    <p class="hero-subtitle">Étudiant en <span class="highlight">Génie Logiciel</span> | Développeur Web | Passionné d'UX/UI</p>
+                    <p class="hero-description">Je transforme des idées en expériences digitales innovantes. Spécialisé en développement web et design d'interfaces, je crée des solutions modernes, performantes et centrées sur l'utilisateur.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary"><i class="fas fa-arrow-down"></i> Voir mes projets</a>
+                        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Me contacter</a>
+                    </div>
+                    <div class="hero-social">
+                        <a href="https://github.com/vicenskenmatio" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/vicenskenmatio" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://twitter.com/vicenskenmatio" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="mailto:vicens.kenmatio@example.com"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=500&fit=crop" alt="Vicens Kenmatio Tedongmo" loading="eager">
+                        <div class="hero-image-bg"></div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat"><span class="stat-number">5+</span><span class="stat-label">Projets</span></div>
+                        <div class="stat"><span class="stat-number">10+</span><span class="stat-label">Technologies</span></div>
+                        <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Engagement</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">À propos de moi</h2>
+                    <p class="section-subtitle">Découvrez qui je suis et ce qui me passionne</p>
+                </div>
+                <div class="about-container">
+                    <div class="about-content">
+                        <h3>Qui suis-je ?</h3>
+                        <p>Je suis <strong>Vicens Kenmatio Tedongmo</strong>, étudiant en <strong>Génie Logiciel</strong> passionné par la création d'expériences digitales exceptionnelles. Mon parcours m'a permis de développer une double compétence en développement
+                            web et design UX/UI.</p>
+                        <p>Ce qui me motive ? Transformer des idées complexes en solutions intuitives qui résolvent de vrais problèmes. J'aime particulièrement l'aspect créatif du développement et la satisfaction de voir un projet prendre vie du concept
+                            à la réalisation.</p>
+                        <p>Actuellement, je me spécialise dans <strong>React</strong> et <strong>Django</strong>, tout en approfondissant mes connaissances en architecture logicielle et en déploiement cloud. Mon objectif est de devenir un développeur full-stack
+                            capable de mener des projets de A à Z.</p>
+                        <div class="about-info">
+                            <div class="info-item"><i class="fas fa-map-marker-alt"></i>
+                                <div><strong>Localisation</strong>
+                                    <p>Douala, Cameroun</p>
+                                </div>
+                            </div>
+                            <div class="info-item"><i class="fas fa-graduation-cap"></i>
+                                <div><strong>Formation</strong>
+                                    <p>Génie Logiciel - En cours</p>
+                                </div>
+                            </div>
+                            <div class="info-item"><i class="fas fa-code"></i>
+                                <div><strong>Disponibilité</strong>
+                                    <p>Freelance & Stage</p>
+                                </div>
+                            </div>
+                            <div class="info-item"><i class="fas fa-language"></i>
+                                <div><strong>Langues</strong>
+                                    <p>Français (natif), Anglais (courant)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-buttons"><a href="#contact" class="btn btn-primary">Me contacter</a><a href="#" class="btn btn-outline" id="downloadCV"><i class="fas fa-download"></i> Télécharger CV</a></div>
+                    </div>
+                    <div class="about-timeline">
+                        <h3>Mon parcours</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2024 - Présent</div>
+                                <div class="timeline-content">
+                                    <h4>Étudiant en Génie Logiciel</h4>
+                                    <p>Université de Douala - Formation approfondie en développement logiciel, algorithmique, bases de données et architecture logicielle.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2023 - 2024</div>
+                                <div class="timeline-content">
+                                    <h4>Développeur Web Junior</h4>
+                                    <p>Universal Group Services - Création d'un site web complet avec chat intégré, Google Maps et déploiement sur Vercel.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2022 - 2023</div>
+                                <div class="timeline-content">
+                                    <h4>Formation Développement Web</h4>
+                                    <p>Apprentissage intensif : HTML, CSS, JavaScript, React, Django. Réalisation de plusieurs projets personnels.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Mes Projets</h2>
+                    <p class="section-subtitle">Des réalisations concrètes qui démontrent mon expertise</p>
+                </div>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop" alt="Universal Group Services">
+                            <div class="project-overlay"><a href="#" class="project-link" data-project="1"><i class="fas fa-external-link-alt"></i></a></div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags"><span>HTML/CSS</span><span>JavaScript</span><span>API</span></div>
+                            <h3>Universal Group Services</h3>
+                            <p>Site web complet pour une entreprise de services avec intégration d'un chat intelligent, Google Maps et déploiement sur Vercel.</p>
+                            <div class="project-links"><a href="#" class="project-github" data-project="1"><i class="fab fa-github"></i> Code</a><a href="#" class="project-demo" data-project="1"><i class="fas fa-external-link-alt"></i> Démo</a></div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image"><img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=400&h=300&fit=crop" alt="Portfolio Responsive">
+                            <div class="project-overlay"><a href="#" class="project-link" data-project="2"><i class="fas fa-external-link-alt"></i></a></div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags"><span>HTML/CSS</span><span>JavaScript</span><span>Responsive</span></div>
+                            <h3>Portfolio Responsive</h3>
+                            <p>Design moderne et entièrement responsive avec mode clair/sombre, animations fluides et optimisation SEO.</p>
+                            <div class="project-links"><a href="#" class="project-github" data-project="2"><i class="fab fa-github"></i> Code</a><a href="#" class="project-demo" data-project="2"><i class="fas fa-external-link-alt"></i> Démo</a></div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image"><img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=400&h=300&fit=crop" alt="Chatbot Intelligent">
+                            <div class="project-overlay"><a href="#" class="project-link" data-project="3"><i class="fas fa-external-link-alt"></i></a></div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags"><span>JavaScript</span><span>API</span><span>WebSocket</span></div>
+                            <h3>Chatbot Intelligent</h3>
+                            <p>Chatbot avec réponses prédéfinies et intégration WhatsApp. Interface moderne avec modal UX et animations fluides.</p>
+                            <div class="project-links"><a href="#" class="project-github" data-project="3"><i class="fab fa-github"></i> Code</a><a href="#" class="project-demo" data-project="3"><i class="fas fa-external-link-alt"></i> Démo</a></div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" alt="Dashboard Analytics">
+                            <div class="project-overlay"><a href="#" class="project-link" data-project="4"><i class="fas fa-external-link-alt"></i></a></div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags"><span>React</span><span>Django</span><span>REST API</span></div>
+                            <h3>Dashboard Analytics (En cours)</h3>
+                            <p>Application de visualisation de données avec React et Django. Graphiques interactifs et authentification utilisateur.</p>
+                            <div class="project-links"><a href="#" class="project-github" data-project="4"><i class="fab fa-github"></i> Code</a><a href="#" class="project-demo" data-project="4"><i class="fas fa-external-link-alt"></i> Démo</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Compétences</h2>
+                    <p class="section-subtitle">Les technologies et qualités qui me définissent</p>
+                </div>
+                <div class="skills-container">
+                    <div class="skills-hard">
+                        <h3>Compétences techniques</h3>
+                        <div class="skills-grid">
+                            <div class="skill-item">
+                                <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                                <div class="skill-info"><span class="skill-name">HTML5</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                                <div class="skill-info"><span class="skill-name">CSS3 / Tailwind</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon"><i class="fab fa-js"></i></div>
+                                <div class="skill-info"><span class="skill-name">JavaScript</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon"><i class="fab fa-react"></i></div>
+                                <div class="skill-info"><span class="skill-name">React</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon"><i class="fab fa-python"></i></div>
+                                <div class="skill-info"><span class="skill-name">Django</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon"><i class="fas fa-database"></i></div>
+                                <div class="skill-info"><span class="skill-name">SQL / PostgreSQL</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                                <div class="skill-info"><span class="skill-name">Git / GitHub</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon"><i class="fas fa-cloud"></i></div>
+                                <div class="skill-info"><span class="skill-name">Vercel / Netlify</span>
+                                    <div class="skill-bar">
+                                        <div class="skill-progress" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skills-soft">
+                        <h3>Soft Skills</h3>
+                        <div class="soft-skills-grid">
+                            <div class="soft-skill"><i class="fas fa-lightbulb"></i><span>Créativité</span></div>
+                            <div class="soft-skill"><i class="fas fa-users"></i><span>Travail d'équipe</span></div>
+                            <div class="soft-skill"><i class="fas fa-comments"></i><span>Communication</span></div>
+                            <div class="soft-skill"><i class="fas fa-clock"></i><span>Gestion du temps</span></div>
+                            <div class="soft-skill"><i class="fas fa-search"></i><span>Résolution de problèmes</span></div>
+                            <div class="soft-skill"><i class="fas fa-chalkboard-user"></i><span>Adaptabilité</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Me contacter</h2>
+                    <p class="section-subtitle">Discutons de votre prochain projet ensemble</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Parlons de votre projet</h3>
+                        <p>Vous avez un projet en tête ? Une question sur mon parcours ? N'hésitez pas à me contacter, je serai ravi d'échanger avec vous.</p>
+                        <div class="contact-details">
+                            <div class="contact-item"><i class="fas fa-envelope"></i>
+                                <div><strong>Email</strong><a href="mailto:vicens.kenmatio@example.com">vicens.kenmatio@example.com</a></div>
+                            </div>
+                            <div class="contact-item"><i class="fas fa-phone"></i>
+                                <div><strong>Téléphone</strong><a href="tel:+237688594016">+237 688 59 40 16</a></div>
+                            </div>
+                            <div class="contact-item"><i class="fab fa-github"></i>
+                                <div><strong>GitHub</strong><a href="https://github.com/vicenskenmatio" target="_blank">github.com/vicenskenmatio</a></div>
+                            </div>
+                            <div class="contact-item"><i class="fab fa-linkedin"></i>
+                                <div><strong>LinkedIn</strong><a href="https://linkedin.com/in/vicenskenmatio" target="_blank">linkedin.com/in/vicenskenmatio</a></div>
+                            </div>
+                        </div>
+                        <div class="contact-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d254414.7164021325!2d11.40465975!3d3.84803245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bcf7a6c5a3b5f%3A0x5c8c3f5e5c8c3f5e!2sYaound%C3%A9%2C%20Cameroon!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
+                                width="100%" height="200" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy" title="Localisation"></iframe></div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group"><label for="name">Votre nom</label><input type="text" id="name" name="name" required placeholder="Jean Dupont"></div>
+                            <div class="form-group"><label for="email">Votre email</label><input type="email" id="email" name="email" required placeholder="jean@example.com"></div>
+                            <div class="form-group"><label for="subject">Sujet</label><input type="text" id="subject" name="subject" required placeholder="Demande de collaboration"></div>
+                            <div class="form-group"><label for="message">Votre message</label><textarea id="message" name="message" rows="5" required placeholder="Bonjour Vicens,..."></textarea></div>
+                            <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+                            <div id="formStatus" class="form-status"></div>
+                        </form>
+                        <button id="whatsappBtn" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Discuter sur WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Vicens Kenmatio</h3>
+                    <p>Créer des expériences digitales qui font la différence.</p>
+                    <div class="footer-social"><a href="https://github.com/vicenskenmatio" target="_blank"><i class="fab fa-github"></i></a><a href="https://linkedin.com/in/vicenskenmatio" target="_blank"><i class="fab fa-linkedin-in"></i></a><a href="https://twitter.com/vicenskenmatio"
+                            target="_blank"><i class="fab fa-twitter"></i></a></div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#projects">Projets</a></li>
+                        <li><a href="#skills">Compétences</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> vicens.kenmatio@example.com</p>
+                    <p><i class="fas fa-phone"></i> +237 688 59 40 16</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Douala, Cameroun</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vicens Kenmatio Tedongmo. Tous droits réservés.</p>
+                <p>Fait avec <i class="fas fa-heart" style="color: #e74c3c;"></i> par Vicens</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="whatsappModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-info"><i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h3>Universal Group Services</h3>
+                        <p>Réponse sous 24h</p>
+                    </div>
+                </div><button class="modal-close" id="closeWhatsappModal">&times;</button></div>
+            <div class="modal-body">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-content"><i class="fab fa-whatsapp"></i>
+                            <p>Bonjour ! Je suis l'assistant de Vicens. Comment puis-je vous aider ?</p>
+                        </div><span class="message-time">Maintenant</span></div>
+                </div>
+                <div class="typing-indicator" id="typingIndicator"><span></span><span></span><span></span></div>
+                <div class="chat-input"><input type="text" id="chatInput" placeholder="Écrivez votre message..." autocomplete="off"><button id="sendChatMessage"><i class="fas fa-paper-plane"></i></button></div>
+            </div>
+            <div class="modal-footer"><button id="continueWhatsapp" class="btn-whatsapp-footer"><i class="fab fa-whatsapp"></i> Continuer sur WhatsApp</button><button id="resetChat" class="btn-reset">Réinitialiser</button></div>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <script>
+        // ==================== THÈME SOMBRE ====================
+        const themeToggle = document.getElementById('themeToggle');
+
+        function initTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        }
+        themeToggle.addEventListener('click', toggleTheme);
+        initTheme();
+
+        // ==================== MENU HAMBURGER ====================
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = menuToggle.querySelector('i');
+                if (icon) icon.classList.toggle('fa-times');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    const icon = menuToggle.querySelector('i');
+                    if (icon) icon.classList.remove('fa-times');
+                });
+            });
+        }
+
+        // ==================== SCROLL FLUIDE ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const headerHeight = document.querySelector('.header') ? .offsetHeight || 70;
+                    window.scrollTo({
+                        top: target.offsetTop - headerHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== BACK TO TOP ====================
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) backToTop.classList.add('visible');
+            else backToTop.classList.remove('visible');
+        });
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ==================== ACTIVE NAV LINK ====================
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const scrollPos = window.scrollY + 100;
+            sections.forEach(section => {
+                if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+            });
+        });
+
+        // ==================== FORMULAIRE CONTACT ====================
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formStatus.textContent = 'Envoi en cours...';
+                formStatus.style.color = '#6366f1';
+                setTimeout(() => {
+                    formStatus.textContent = '✓ Message envoyé avec succès ! Je vous répondrai dans les plus brefs délais.';
+                    formStatus.classList.add('success');
+                    contactForm.reset();
+                    setTimeout(() => {
+                        formStatus.textContent = '';
+                        formStatus.classList.remove('success');
+                    }, 5000);
+                }, 1500);
+            });
+        }
+
+        // ==================== WHATSAPP MODAL ====================
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const modal = document.getElementById('whatsappModal');
+        const closeModal = document.getElementById('closeWhatsappModal');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendChatMessage');
+        const chatMessages = document.getElementById('chatMessages');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const continueBtn = document.getElementById('continueWhatsapp');
+        const resetBtn = document.getElementById('resetChat');
+
+        let conversation = [];
+        const responses = {
+            'bonjour': 'Bonjour ! Comment puis-je vous aider aujourd\'hui ?',
+            'projet': 'Je travaille sur Universal Group Services, un portfolio responsive, et une application React/Django.',
+            'compétences': 'Mes compétences : HTML, CSS, JS, React, Django, Git, et UX/UI design.',
+            'contact': 'Vous pouvez me contacter par email à vicens.kenmatio@example.com ou par téléphone.',
+            'merci': 'Avec plaisir ! N\'hésitez pas si vous avez d\'autres questions.'
+        };
+
+        function getResponse(msg) {
+            const lower = msg.toLowerCase();
+            for (const [key, val] of Object.entries(responses)) {
+                if (lower.includes(key)) return val;
+            }
+            return "Merci pour votre message ! Je vous répondrai dans les plus brefs délais.";
+        }
+
+        function addMessage(text, isUser) {
+            const div = document.createElement('div');
+            div.className = `message ${isUser ? 'user' : 'bot'}`;
+            const time = new Date().toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            div.innerHTML = `<div class="message-content">${!isUser ? '<i class="fab fa-whatsapp"></i>' : ''}<p>${text}</p></div><span class="message-time">${time}</span>`;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            conversation.push({
+                text,
+                isUser,
+                time
+            });
+            localStorage.setItem('whatsappConv', JSON.stringify(conversation));
+        }
+
+        function loadConversation() {
+            const saved = localStorage.getItem('whatsappConv');
+            if (saved) {
+                conversation = JSON.parse(saved);
+                chatMessages.innerHTML = '';
+                conversation.forEach(msg => {
+                    const div = document.createElement('div');
+                    div.className = `message ${msg.isUser ? 'user' : 'bot'}`;
+                    div.innerHTML = `<div class="message-content">${!msg.isUser ? '<i class="fab fa-whatsapp"></i>' : ''}<p>${msg.text}</p></div><span class="message-time">${msg.time}</span>`;
+                    chatMessages.appendChild(div);
+                });
+            }
+        }
+
+        function sendMessage() {
+            const msg = chatInput.value.trim();
+            if (!msg) return;
+            addMessage(msg, true);
+            chatInput.value = '';
+            typingIndicator.style.display = 'flex';
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                const reply = getResponse(msg);
+                addMessage(reply, false);
+            }, 800);
+        }
+
+        function openModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            chatInput.focus();
+        }
+
+        function closeModalFunc() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function continueWhatsApp() {
+            let msg = '';
+            conversation.forEach(m => msg += `${m.isUser ? 'Vous' : 'Assistant'}: ${m.text}\n`);
+            window.open(`https://wa.me/237688594016?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function resetChat() {
+            if (confirm('Réinitialiser la conversation ?')) {
+                conversation = [];
+                localStorage.removeItem('whatsappConv');
+                chatMessages.innerHTML = '<div class="message bot"><div class="message-content"><i class="fab fa-whatsapp"></i><p>Bonjour ! Je suis l\'assistant de Vicens. Comment puis-je vous aider ?</p></div><span class="message-time">Maintenant</span></div>';
+            }
+        }
+        whatsappBtn ? .addEventListener('click', openModal);
+        closeModal ? .addEventListener('click', closeModalFunc);
+        sendBtn ? .addEventListener('click', sendMessage);
+        chatInput ? .addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        continueBtn ? .addEventListener('click', continueWhatsApp);
+        resetBtn ? .addEventListener('click', resetChat);
+        modal ? .addEventListener('click', (e) => {
+            if (e.target === modal) closeModalFunc();
+        });
+        loadConversation();
+
+        // ==================== ANIMATIONS SCROLL ====================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('fade-in');
+            });
+        }, {
+            threshold: 0.1
+        });
+        document.querySelectorAll('.project-card, .skill-item, .soft-skill, .timeline-item').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
